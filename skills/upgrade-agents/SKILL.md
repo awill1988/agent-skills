@@ -24,7 +24,7 @@ metadata:
 
 Upgrade coding agent CLIs to their latest **stable** releases while keeping configuration files free of deprecated keys, completely dark on outbound telemetry/analytics, and configured with safe local developer-mode capabilities.
 
-Resolve `<skill-dir>` from this loaded `SKILL.md` directory and run bundled helper commands against `<skill-dir>/scripts/audit_agents.py`, never assuming the current working directory is the skill directory.
+Resolve `<skill-dir>` from this loaded `SKILL.md` directory and run bundled helper commands against `<skill-dir>/scripts/audit_agents.py` (which invokes the shared `upgrade-module` engine with `<skill-dir>/workflow.json`), never assuming the current working directory is the skill directory.
 
 ---
 
@@ -63,11 +63,12 @@ For each target agent, query upstream releases across the full `(installed_versi
 ```bash
 python3 "<skill-dir>/scripts/audit_agents.py" releases \
   --agent <agent_id> \
+  --workspace "$PWD" \
   --since <installed_semver> \
-  --hashes
+  --hash-mode extract_or_compute
 ```
 
-- Pass `--hashes` whenever declarative packages (such as Nix overlays) require per-platform `sha256-<base64>` SRI hashes (`aarch64-darwin`, `x86_64-darwin`, `x86_64-linux`, `aarch64-linux`).
+- Pass `--hash-mode extract_or_compute` whenever declarative packages (such as Nix overlays) require per-platform `sha256-<base64>` SRI hashes (`aarch64-darwin`, `x86_64-darwin`, `x86_64-linux`, `aarch64-linux`).
 - Review all four extracted changelog signal buckets (`stale_and_deprecated`, `privacy_and_telemetry`, `dev_mode_and_features`, `breaking_changes`) across **every** intermediate version since `<installed_semver>`, not merely the latest tag.
 - Also check whether the release bundle added new companion binaries (such as local code-mode hosts or MCP helpers) or changed tarball layout (`sourceRoot` / archive naming).
 - When release notes link to external migration docs or summarize tersely, fetch the referenced upstream documentation (`CHANGELOG.md`, `docs/`, or release PR descriptions) before finalizing conclusions.

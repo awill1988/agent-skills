@@ -1,0 +1,4 @@
+interface:
+  display_name: "Home Manager Module Upgrade Engine"
+  short_description: "Upgrade tagged Nix/Home Manager modules with config audits"
+  default_prompt: "Use $upgrade-module to audit and upgrade declaratively managed Home Manager modules or Nix-tagged package groups against latest stable releases."

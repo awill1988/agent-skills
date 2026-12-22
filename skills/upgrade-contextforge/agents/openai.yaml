@@ -1,0 +1,4 @@
+interface:
+  display_name: "ContextForge MCP Gateway Upgrades"
+  short_description: "Upgrade ContextForge gateway, plugins, and env settings"
+  default_prompt: "Use $upgrade-contextforge to audit and upgrade ContextForge MCP gateway, fastmcp-remote, vendored plugins, and gateway.env hardening."

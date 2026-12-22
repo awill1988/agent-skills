@@ -99,12 +99,12 @@ class SemverAndReleaseTests(unittest.TestCase):
             },
         ]
 
-        with mock.patch.object(audit_agents, "github_api_get_json", return_value=fake_releases), \
-             mock.patch.object(audit_agents, "github_fetch_raw_file", return_value=None):
+        with mock.patch.object(audit_agents.engine, "github_api_get_json", return_value=fake_releases), \
+             mock.patch.object(audit_agents.engine, "github_fetch_raw_file", return_value=None):
             report = audit_agents.audit_releases(
                 audit_agents.KNOWN_AGENTS["codex"],
                 since_version="0.160.1",
-                include_changelog=False,
+                changelog_mode=audit_agents.ChangelogMode.SKIP,
             )
 
         self.assertTrue(report["update_available"])
@@ -196,6 +196,10 @@ class RedactionWrapperAndProbeTests(unittest.TestCase):
 
 
 class SkillHygieneTests(unittest.TestCase):
+    def test_workflow_config_validates(self) -> None:
+        raw = json.loads(audit_agents.WORKFLOW_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(audit_agents.engine.validate_workflow_data(raw), [])
+
     def test_no_hardcoded_home_paths_or_ai_attribution(self) -> None:
         skill_root = SCRIPT_DIR.parent
         home_re = re.compile(r"/(Users|home)/[A-Za-z0-9._-]+")

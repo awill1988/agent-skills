@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "workflow_id": "generic",
+  "display_name": "Generic Home Manager Module Upgrade",
+  "default_selectors": ["all"],
+  "policy": {
+    "release_channel": "stable_only",
+    "approval_mode": "audit_first",
+    "telemetry": "lockdown",
+    "dev_mode": "report_only",
+    "vendored_diff": "diff_upstream"
+  },
+  "probe_defaults": {
+    "kind": "cli-help"
+  },
+  "signal_rules": {},
+  "fallback_targets": {}
+}

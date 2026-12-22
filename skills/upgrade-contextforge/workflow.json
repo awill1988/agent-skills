@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "workflow_id": "contextforge",
+  "display_name": "ContextForge MCP Gateway Upgrade and Hardening",
+  "default_selectors": ["tag:contextforge"],
+  "policy": {
+    "release_channel": "stable_only",
+    "approval_mode": "audit_first",
+    "telemetry": "lockdown",
+    "dev_mode": "disabled",
+    "vendored_diff": "diff_upstream"
+  },
+  "probe_defaults": {
+    "kind": "python-pydantic-settings"
+  },
+  "signal_rules": {
+    "stale_and_deprecated": [
+      "\\b(legacy_api_enabled|require_strong_secrets|plugin_manager_cache_ttl|default_cache_ttl)\\b"
+    ],
+    "privacy_and_telemetry": [
+      "\\b(observability_enabled|otel_enable_observability|cpex_control_telemetry|security_logging_enabled|fastmcp_enable_telemetry)\\b"
+    ],
+    "breaking_changes": [
+      "\\b(meta_max_|prompt_render_|uaid_|mcpgateway_a2a_enabled|alembic|meteorjson|orjson|mcp_inbound_protocol_mode|mcp_client_connect_mode|forwarded_allow_ips)\\b"
+    ]
+  },
+  "fallback_targets": {
+    "contextforge": {
+      "display_name": "ContextForge MCP Gateway",
+      "purpose": "Local MCP aggregation gateway, stdio bridge supervisor, and remote proxy",
+      "tags": ["contextforge", "mcp-gateway", "mcp", "agent-tools"],
+      "update_strategy": "uv2nix-pyproject",
+      "upstream": {
+        "ecosystem": "pypi",
+        "repo": "IBM/mcp-context-forge",
+        "tag_prefix": "v",
+        "changelog_paths": ["CHANGELOG.md"],
+        "packages": [
+          {
+            "name": "mcp-contextforge-gateway",
+            "ecosystem": "pypi",
+            "repo": "IBM/mcp-context-forge",
+            "tag_prefix": "v",
+            "changelog_paths": ["CHANGELOG.md"]
+          },
+          {
+            "name": "fastmcp-remote",
+            "ecosystem": "pypi",
+            "repo": "PrefectHQ/fastmcp",
+            "tag_prefix": "v",
+            "changelog_paths": ["CHANGELOG.md"]
+          }
+        ]
+      },
+      "runtime_config_paths": [
+        "~/.config/contextforge/gateway.env",
+        "~/.config/contextforge/plugins.yaml",
+        "~/.config/contextforge/mcp-servers.toml"
+      ],
+      "probe": {
+        "kind": "python-pydantic-settings",
+        "binaries": ["mcpgw-wrapper", "contextforge-mcp-sync"],
+        "settings_module": "mcpgateway.config:Settings,cpex.framework.settings:PluginsSettings",
+        "health_url": "http://127.0.0.1:4444/health"
+      },
+      "policy": {
+        "telemetry": "lockdown",
+        "dev_mode": "disabled",
+        "mutable_config": "managed_readonly"
+      }
+    }
+  }
+}

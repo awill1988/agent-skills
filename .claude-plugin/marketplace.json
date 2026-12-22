@@ -64,13 +64,31 @@
       "keywords": ["architecture", "ADR", "decision records", "consolidation", "supersession"]
     },
     {
+      "name": "upgrade-module",
+      "displayName": "Home Manager Module Upgrade Engine",
+      "source": "./",
+      "skills": ["./skills/upgrade-module"],
+      "description": "Upgrades and hardens declaratively managed Home Manager modules and Nix-tagged package groups via parameterized workflow configs, multi-ecosystem release auditing, vendored artifact diffs, and runtime surface probes.",
+      "category": "development",
+      "keywords": ["home-manager", "nix", "module upgrades", "upgrade catalog", "privacy", "changelog audit"]
+    },
+    {
       "name": "upgrade-agents",
       "displayName": "Agent Program Upgrades and Hardening",
       "source": "./",
       "skills": ["./skills/upgrade-agents"],
-      "description": "Audits coding agent CLIs against their latest stable GitHub releases, purges deprecated config keys, locks down telemetry and analytics, and enables safe local developer modes.",
+      "description": "Parameterized composite workflow over upgrade-module that audits coding agent CLIs against stable GitHub releases, purges deprecated config keys, locks down telemetry, and evaluates safe local developer modes.",
       "category": "development",
       "keywords": ["agent upgrades", "privacy", "telemetry", "changelog audit", "configuration hardening", "dev mode"]
+    },
+    {
+      "name": "upgrade-contextforge",
+      "displayName": "ContextForge MCP Gateway Upgrades",
+      "source": "./",
+      "skills": ["./skills/upgrade-contextforge"],
+      "description": "Parameterized composite workflow over upgrade-module that audits and upgrades ContextForge MCP gateway, fastmcp-remote, uv2nix lockfiles, vendored CPEX plugins, and gateway.env settings.",
+      "category": "development",
+      "keywords": ["contextforge", "mcp gateway", "fastmcp", "uv2nix", "pydantic settings", "privacy"]
     }
   ]
 }

@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "workflow_id": "agents",
+  "display_name": "Coding Agent CLIs Upgrade and Hardening",
+  "default_selectors": ["tag:ai-agents"],
+  "policy": {
+    "release_channel": "stable_only",
+    "approval_mode": "audit_first",
+    "telemetry": "lockdown",
+    "dev_mode": "safe_auto_enable",
+    "vendored_diff": "skip"
+  },
+  "probe_defaults": {
+    "kind": "binary-surface"
+  },
+  "signal_rules": {},
+  "fallback_targets": {
+    "agy": {
+      "display_name": "Google Antigravity CLI",
+      "purpose": "Primary coding agent orchestrator CLI",
+      "tags": ["agents", "ai-agents", "agy"],
+      "update_strategy": "nix-overlay-github",
+      "upstream": {
+        "ecosystem": "github",
+        "repo": "google-antigravity/antigravity-cli",
+        "tag_prefix": "",
+        "changelog_paths": ["CHANGELOG.md"]
+      },
+      "xdg_config_relpaths": [
+        "antigravity/settings.json",
+        "antigravity-restricted/settings.json"
+      ],
+      "home_config_relpaths": [".gemini/antigravity-cli/settings.json"],
+      "profile_subdir": "antigravity",
+      "probe": {
+        "kind": "binary-surface",
+        "binaries": ["agy"]
+      },
+      "policy": {
+        "telemetry": "lockdown",
+        "dev_mode": "safe_auto_enable",
+        "mutable_config": "prune_stale"
+      }
+    },
+    "claude": {
+      "display_name": "Claude Code CLI",
+      "purpose": "Interactive coding agent CLI",
+      "tags": ["agents", "ai-agents", "claude"],
+      "update_strategy": "nix-overlay-github",
+      "upstream": {
+        "ecosystem": "github",
+        "repo": "anthropics/claude-code",
+        "tag_prefix": "v",
+        "changelog_paths": ["CHANGELOG.md"]
+      },
+      "xdg_config_relpaths": [
+        "claude/settings.json",
+        "claude/.claude.json",
+        "claude-secondary/settings.json",
+        "claude-secondary/.claude.json"
+      ],
+      "home_config_relpaths": [".claude/settings.json", ".claude.json"],
+      "profile_subdir": "claude",
+      "probe": {
+        "kind": "binary-surface",
+        "binaries": ["claude", "claude-secondary"]
+      },
+      "policy": {
+        "telemetry": "lockdown",
+        "dev_mode": "safe_auto_enable",
+        "mutable_config": "prune_stale"
+      }
+    },
+    "codex": {
+      "display_name": "OpenAI Codex CLI",
+      "purpose": "Interactive coding agent CLI",
+      "tags": ["agents", "ai-agents", "codex"],
+      "update_strategy": "nix-overlay-github",
+      "upstream": {
+        "ecosystem": "github",
+        "repo": "openai/codex",
+        "tag_prefix": "rust-v",
+        "changelog_paths": ["CHANGELOG.md"]
+      },
+      "xdg_config_relpaths": ["codex/config.toml"],
+      "home_config_relpaths": [".codex/config.toml"],
+      "profile_subdir": "codex",
+      "probe": {
+        "kind": "binary-surface",
+        "binaries": ["codex"]
+      },
+      "policy": {
+        "telemetry": "lockdown",
+        "dev_mode": "safe_auto_enable",
+        "mutable_config": "prune_stale"
+      }
+    },
+    "gemini": {
+      "display_name": "Gemini CLI",
+      "purpose": "Interactive coding agent CLI",
+      "tags": ["agents", "ai-agents", "gemini"],
+      "update_strategy": "nix-overlay-github",
+      "upstream": {
+        "ecosystem": "github",
+        "repo": "google-gemini/gemini-cli",
+        "tag_prefix": "v",
+        "changelog_paths": ["CHANGELOG.md"]
+      },
+      "xdg_config_relpaths": ["gemini/settings.json"],
+      "home_config_relpaths": [".gemini/settings.json"],
+      "profile_subdir": "gemini",
+      "probe": {
+        "kind": "binary-surface",
+        "binaries": ["gemini"]
+      },
+      "policy": {
+        "telemetry": "lockdown",
+        "dev_mode": "safe_auto_enable",
+        "mutable_config": "prune_stale"
+      }
+    },
+    "opencode": {
+      "display_name": "OpenCode CLI",
+      "purpose": "Offline local-LLM coding agent CLI",
+      "tags": ["agents", "ai-agents", "opencode"],
+      "update_strategy": "nix-overlay-github",
+      "upstream": {
+        "ecosystem": "github",
+        "repo": "sst/opencode",
+        "tag_prefix": "v",
+        "changelog_paths": ["CHANGELOG.md"]
+      },
+      "xdg_config_relpaths": ["opencode/opencode.json", "opencode/config.json"],
+      "home_config_relpaths": [".opencode/opencode.json"],
+      "profile_subdir": "opencode",
+      "probe": {
+        "kind": "binary-surface",
+        "binaries": ["opencode"]
+      },
+      "policy": {
+        "telemetry": "lockdown",
+        "dev_mode": "disabled",
+        "mutable_config": "prune_stale"
+      }
+    },
+    "aider": {
+      "display_name": "Aider CLI",
+      "purpose": "Pair-programming coding agent CLI",
+      "tags": ["agents", "ai-agents", "aider"],
+      "update_strategy": "nix-overlay-github",
+      "upstream": {
+        "ecosystem": "github",
+        "repo": "Aider-AI/aider",
+        "tag_prefix": "v",
+        "changelog_paths": ["aider/website/HISTORY.md", "HISTORY.md", "CHANGELOG.md"]
+      },
+      "xdg_config_relpaths": ["aider/.aider.conf.yml"],
+      "home_config_relpaths": [".aider.conf.yml"],
+      "profile_subdir": "aider",
+      "probe": {
+        "kind": "binary-surface",
+        "binaries": ["aider"]
+      }
+    },
+    "goose": {
+      "display_name": "Block Goose CLI",
+      "purpose": "Interactive coding agent CLI",
+      "tags": ["agents", "ai-agents", "goose"],
+      "update_strategy": "nix-overlay-github",
+      "upstream": {
+        "ecosystem": "github",
+        "repo": "block/goose",
+        "tag_prefix": "v",
+        "changelog_paths": ["CHANGELOG.md"]
+      },
+      "xdg_config_relpaths": ["goose/config.yaml"],
+      "profile_subdir": "goose",
+      "probe": {
+        "kind": "binary-surface",
+        "binaries": ["goose"]
+      }
+    },
+    "copilot": {
+      "display_name": "GitHub Copilot CLI",
+      "purpose": "Interactive coding agent CLI",
+      "tags": ["agents", "ai-agents", "copilot"],
+      "update_strategy": "nix-overlay-github",
+      "upstream": {
+        "ecosystem": "github",
+        "repo": "github/copilot-cli",
+        "tag_prefix": "v",
+        "changelog_paths": ["CHANGELOG.md"]
+      },
+      "xdg_config_relpaths": ["github-copilot/config.json"],
+      "profile_subdir": "copilot",
+      "probe": {
+        "kind": "binary-surface",
+        "binaries": ["copilot", "github-copilot-cli"]
+      }
+    }
+  }
+}
