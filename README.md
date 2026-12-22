@@ -70,6 +70,7 @@ installed and configured; the creator additionally needs Python 3, Git, and uv.
 | Home Manager Module Upgrade Engine | [`upgrade-module`](skills/upgrade-module) | Upgrade any Nix-tagged Home Manager module or package group via parameterized workflow configs. |
 | Agent Program Upgrades and Hardening | [`upgrade-agents`](skills/upgrade-agents) | Parameterized workflow auditing coding agent CLIs against stable releases, stale configs, telemetry, and safe dev modes. |
 | ContextForge MCP Gateway Upgrades | [`upgrade-contextforge`](skills/upgrade-contextforge) | Parameterized workflow auditing ContextForge MCP gateway, `fastmcp-remote`, vendored plugins, and `gateway.env` settings. |
+| Repository Criticality Index | [`repo-criticality-index`](skills/repo-criticality-index) | Rank files for investigation and trace what would break if they moved or disappeared. |
 
 ## Create a skill
 

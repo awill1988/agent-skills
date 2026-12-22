@@ -89,6 +89,15 @@
       "description": "Parameterized composite workflow over upgrade-module that audits and upgrades ContextForge MCP gateway, fastmcp-remote, uv2nix lockfiles, vendored CPEX plugins, and gateway.env settings.",
       "category": "development",
       "keywords": ["contextforge", "mcp gateway", "fastmcp", "uv2nix", "pydantic settings", "privacy"]
+    },
+    {
+      "name": "repo-criticality-index",
+      "displayName": "Repository Criticality Index",
+      "source": "./",
+      "skills": ["./skills/repo-criticality-index"],
+      "description": "Trace file ownership and qualify repository cleanup candidates using dependency evidence and Git history.",
+      "category": "development",
+      "keywords": ["repository cleanup", "dependency index", "Git history", "file ownership"]
     }
   ]
 }

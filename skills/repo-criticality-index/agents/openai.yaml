@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repository Criticality Index"
+  short_description: "Trace file ownership and qualify repository cleanup"
+  default_prompt: "Use $repo-criticality-index to rank cleanup candidates and trace the evidence for each proposed change."
